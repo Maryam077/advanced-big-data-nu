@@ -6,8 +6,16 @@ from pathlib import Path
 sys.path.append(str(Path(__file__).resolve().parent.parent.parent))
 
 # Set JAVA_HOME programmatically for Spark
-os.environ["JAVA_HOME"] = "/opt/homebrew/opt/openjdk"
-os.environ["PATH"] = f"{os.environ['JAVA_HOME']}/bin:" + os.environ["PATH"]
+if "JAVA_HOME" not in os.environ:
+    for path in ["/usr/lib/jvm/java-8-openjdk-amd64", "/usr/lib/jvm/java-11-openjdk-amd64", "/usr/lib/jvm/java-17-openjdk-amd64", "/opt/homebrew/opt/openjdk"]:
+        if os.path.exists(path):
+            os.environ["JAVA_HOME"] = path
+            break
+if "JAVA_HOME" in os.environ:
+    os.environ["PATH"] = f"{os.environ['JAVA_HOME']}/bin:" + os.environ["PATH"]
+
+os.environ["PYSPARK_PYTHON"] = sys.executable
+os.environ["PYSPARK_DRIVER_PYTHON"] = sys.executable
 
 from pyspark.sql import SparkSession
 import pyspark.sql.functions as F

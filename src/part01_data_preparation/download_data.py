@@ -8,6 +8,10 @@ sys.path.append(str(Path(__file__).resolve().parent.parent.parent))
 from config.settings import RAW_CSV_PATH, DATASET_YEAR
 
 def download_chicago_crimes():
+    if RAW_CSV_PATH.exists() and RAW_CSV_PATH.stat().st_size > 0:
+        print(f"Dataset already exists at {RAW_CSV_PATH}. Skipping download.")
+        return
+        
     print(f"Starting download of Chicago Crimes dataset for the year {DATASET_YEAR}...")
     
     # We will use the Socrata SODA API CSV endpoint to fetch the dataset directly

@@ -1,0 +1,25 @@
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Parquet files and directories
+*.parquet
+*.parquet/
+**/*.parquet
+**/*.parquet/
+
+# Spark/Hadoop metadata and checksums
+.ipynb_checkpoints/
+*_SUCCESS
+*.crc
+_SUCCESS
+
+# Models outputs (contains serialized spark pipelines/models and parquet data)
+outputs/models/
